@@ -1,6 +1,7 @@
 import { PageWrapper } from "@/components/page-wrapper";
 import { ConsoleLink } from "@/components/console-link";
 import { featuredProjects } from "@/config/projects";
+import { siteUrl } from "@/config/site";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -14,7 +15,7 @@ export default function Home() {
     "@type": "Person",
     name: "Ludovic Blondon",
     jobTitle: "Développeur Fullstack",
-    url: "https://ludovicblondon.com",
+    url: siteUrl,
     sameAs: [
       "https://github.com/Ludovic-Blondon",
       "https://www.linkedin.com/in/ludovic-blondon-746016178/",
