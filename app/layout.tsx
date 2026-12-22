@@ -3,15 +3,19 @@ import { IBM_Plex_Mono, Press_Start_2P } from "next/font/google";
 import "./globals.css";
 import { SiteNav } from "@/components/site-nav";
 import { MobileNav } from "@/components/mobile-nav";
+import { siteUrl } from "@/config/site";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Portfolio",
     template: `%s - Portfolio`,
   },
   description: "Portfolio de Ludovic Blondon",
+  // « ./ » est résolu par rapport à la route : chaque page a sa propre URL canonique.
+  alternates: { canonical: "./" },
 };
 
 const ibmPlexMono = IBM_Plex_Mono({
