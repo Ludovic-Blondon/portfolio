@@ -24,6 +24,18 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     tagline:
       "Feuille de score du jeu Skull King, 100 % hors ligne, en quatre langues.",
     appStore: "https://apps.apple.com/app/id6806288500",
+    // Liste explicite : la carte d'accueil n'affiche que les deux premières.
+    technologies: [
+      "Expo",
+      "React Native",
+      "TypeScript",
+      "NativeWind",
+      "Tailwind",
+      "Drizzle",
+      "SQLite",
+      "iOS",
+      "Android",
+    ],
     metadata: {
       title: "Skull Scores",
       description:
@@ -91,7 +103,7 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     description:
       "J'ai bien sûr également réalisé ce portfolio. J'ai utilisé des technologies modernes comme Next.js 16, Shadcn/ui et Tailwind CSS 4. " +
       "J'ai voulu créer un design minimaliste et épuré pour mettre en valeur mes projets et compétences. " +
-      "Le site intègre un système de thèmes (dark/light mode) et une architecture modulaire pour faciliter les futures évolutions.",
+      "Le site adopte un thème sombre unique, inspiré des terminaux rétro, et une architecture modulaire pour faciliter les futures évolutions.",
     tagline:
       "Ce portfolio : interface façon console, Next.js 16 et Tailwind CSS 4.",
     metadata: {

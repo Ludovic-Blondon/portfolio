@@ -48,13 +48,6 @@ export type NavigationItem = {
   num?: string;
 };
 
-export type Project = {
-  name: string;
-  description: string;
-  technologies: string[];
-  link?: string;
-};
-
 export type Experience = {
   company: string;
   period: {
@@ -63,7 +56,6 @@ export type Experience = {
   };
   achievements: Achievement[];
   technologies: string[];
-  projects?: Project[];
 };
 
 export type Achievement = {
@@ -74,8 +66,6 @@ export type Achievement = {
     link: string;
   };
 };
-
-export type AchievementWithCompany = Achievement & { company: string };
 
 export type Study = {
   id: string;

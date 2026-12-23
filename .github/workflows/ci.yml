@@ -5,6 +5,12 @@ on:
     branches: [main]
   push:
     branches: [main]
+  # Les fusions automatiques de Dependabot passent par GITHUB_TOKEN, qui ne
+  # déclenche pas les workflows `push`. Ce passage hebdomadaire, calé après le
+  # créneau de Dependabot (lundi 06:00), vérifie donc `main` malgré tout.
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read

@@ -1,3 +1,4 @@
+import { Avatar } from "@/components/avatar";
 import { PageWrapper } from "@/components/page-wrapper";
 import { ConsoleLink } from "@/components/console-link";
 import { featuredProjects } from "@/config/projects";
@@ -30,17 +31,22 @@ export default function Home() {
       />
 
       <section className="flex max-w-[660px] flex-col gap-[22px]">
-        <p className="text-primary text-[11px] tracking-[.24em]">
-          DÉVELOPPEUR FULLSTACK
-        </p>
-        <h1 className="font-pixel text-[22px] leading-[1.6] md:text-[30px]">
-          Ludovic
-          <br />
-          Blondon
-          <span className="text-primary animate-blink" aria-hidden>
-            _
-          </span>
-        </h1>
+        <div className="flex items-center gap-[18px] lg:gap-7">
+          <Avatar />
+          <div className="flex min-w-0 flex-col gap-2.5 lg:gap-[18px]">
+            <p className="text-primary text-[11px] tracking-[.24em]">
+              DÉVELOPPEUR FULLSTACK
+            </p>
+            <h1 className="font-pixel text-[22px] leading-[1.6] lg:text-[30px]">
+              Ludovic
+              <br />
+              Blondon
+              <span className="text-primary animate-blink" aria-hidden>
+                _
+              </span>
+            </h1>
+          </div>
+        </div>
         <p className="text-muted-foreground text-sm leading-[1.95]">
           Développeur fullstack passionné par l'exploration de nouvelles
           technologies et la création de solutions innovantes. J'aime
@@ -51,7 +57,7 @@ export default function Home() {
         </p>
         <div className="flex flex-wrap gap-3">
           <ConsoleLink href="/career" aria-label="Parcours">
-            PARCOURS ↗
+            PARCOURS →
           </ConsoleLink>
           <ConsoleLink
             href="https://github.com/Ludovic-Blondon"
