@@ -51,7 +51,7 @@ export default function Home() {
         </p>
         <div className="flex flex-wrap gap-3">
           <ConsoleLink href="/career" aria-label="Parcours">
-            PARCOURS ↗
+            PARCOURS →
           </ConsoleLink>
           <ConsoleLink
             href="https://github.com/Ludovic-Blondon"

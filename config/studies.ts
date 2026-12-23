@@ -24,7 +24,15 @@ export const studies: Study[] = [
         path: "/next-dashboard-app-certificate.pdf",
       },
     ],
-    technologies: ["Nest", "Next", "TypeScript", "JavaScript", "React"],
+    technologies: [
+      "Nest",
+      "Next",
+      "TypeScript",
+      "JavaScript",
+      "React",
+      "PostgreSQL",
+      "MongoDB",
+    ],
   },
   {
     id: "2",

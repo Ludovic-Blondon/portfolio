@@ -24,6 +24,18 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     tagline:
       "Feuille de score du jeu Skull King, 100 % hors ligne, en quatre langues.",
     appStore: "https://apps.apple.com/app/id6806288500",
+    // Liste explicite : la carte d'accueil n'affiche que les deux premières.
+    technologies: [
+      "Expo",
+      "React Native",
+      "TypeScript",
+      "NativeWind",
+      "Tailwind",
+      "Drizzle",
+      "SQLite",
+      "iOS",
+      "Android",
+    ],
     metadata: {
       title: "Skull Scores",
       description:

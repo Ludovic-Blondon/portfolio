@@ -40,6 +40,7 @@ export const experiences: Experience[] = [
     technologies: [
       "JavaScript",
       "Node",
+      "Express",
       "TypeScript",
       "Jest",
       "Vitest",
@@ -63,11 +64,7 @@ export const experiences: Experience[] = [
       {
         id: "1",
         description:
-          "Développement d'un widget de réservation de chambre d'hôtel ou séminaire à la journée avec React, Symfony",
-        landingPage: {
-          name: "Breaking Day",
-          link: "https://breaking-day.com/",
-        },
+          "Développement de Breaking Day, un widget de réservation de chambre d'hôtel ou séminaire à la journée avec React, Symfony",
       },
       {
         id: "2",
