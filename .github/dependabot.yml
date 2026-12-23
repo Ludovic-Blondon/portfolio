@@ -29,8 +29,10 @@ updates:
         patterns: ["*"]
         update-types: ["major"]
     labels: ["dependencies"]
+    # `include: scope` ajoute lui-même « (deps) » : le répéter dans le préfixe
+    # donnait « chore(deps)(deps): », soit un scope lu « deps)(deps ».
     commit-message:
-      prefix: "chore(deps)"
+      prefix: "chore"
       include: "scope"
 
   - package-ecosystem: "github-actions"
@@ -46,4 +48,3 @@ updates:
     labels: ["dependencies", "github-actions"]
     commit-message:
       prefix: "chore(ci)"
-      include: "scope"
