@@ -16,6 +16,13 @@ export const metadata: Metadata = {
   description: "Portfolio de Ludovic Blondon",
   // « ./ » est résolu par rapport à la route : chaque page a sa propre URL canonique.
   alternates: { canonical: "./" },
+  // Titre, description et image de partage sont complétés page par page par Next.
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    siteName: "Ludovic Blondon",
+    url: "./",
+  },
 };
 
 const ibmPlexMono = IBM_Plex_Mono({
