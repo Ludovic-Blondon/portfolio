@@ -1,6 +1,6 @@
-# Referme les PR Dependabot sans intervention : le lot mineur/correctif part en
-# auto-merge, GitHub attend que `ci` soit vert avant de fusionner. Les majeures
-# restent ouvertes pour relecture.
+# Referme les PR Dependabot sans intervention : le mineur et le correctif, npm
+# comme actions GitHub, partent en auto-merge, et GitHub attend que `ci` soit
+# vert avant de fusionner. Les majeures restent ouvertes pour relecture.
 name: Dependabot auto-merge
 
 on: pull_request
@@ -18,14 +18,10 @@ jobs:
         id: metadata
         uses: dependabot/fetch-metadata@v3
 
-      # Le lot `deps` ne contient que du mineur et du correctif (cf.
-      # dependabot.yml). Les PR hors lot — typiquement une alerte de sécurité
-      # isolée — passent par leur update-type.
+      # `update-type` donne le changement le plus fort de la PR, lot compris : une
+      # seule majeure dans le lot suffit à le laisser ouvert.
       - name: Active l'auto-merge
-        if: |
-          steps.metadata.outputs.dependency-group == 'deps' ||
-          (steps.metadata.outputs.dependency-group == '' &&
-           steps.metadata.outputs.update-type != 'version-update:semver-major')
+        if: steps.metadata.outputs.update-type != 'version-update:semver-major'
         run: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
