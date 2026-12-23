@@ -16,11 +16,16 @@ const subscribeToPlatform = () => () => {};
 const readIsMac = () => navigator.userAgent.includes("Mac");
 const readIsMacOnServer = () => false;
 
+function matchesFilter(skill: Skill, filter: string) {
+  return skill.name.toLowerCase().includes(filter.trim().toLowerCase());
+}
+
 export function SkillsFilterClient({ skills }: { skills: Skill[] }) {
   const [filter, setFilter] = useState("");
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const detailsRef = useRef<HTMLDivElement>(null);
+  const selectedButtonRef = useRef<HTMLButtonElement>(null);
 
   const isMac = useSyncExternalStore(
     subscribeToPlatform,
@@ -50,17 +55,25 @@ export function SkillsFilterClient({ skills }: { skills: Skill[] }) {
     }
   }, [selectedSkill]);
 
-  const filteredSkills = useMemo(() => {
-    const query = filter.trim().toLowerCase();
-    if (!query) return skills;
-    return skills.filter((skill) => skill.name.toLowerCase().includes(query));
-  }, [filter, skills]);
+  const filteredSkills = useMemo(
+    () => skills.filter((skill) => matchesFilter(skill, filter)),
+    [filter, skills],
+  );
 
-  const handleClose = () => {
-    setSelectedSkill(null);
-    if (document.activeElement instanceof HTMLElement) {
-      document.activeElement.blur();
+  /** Le détail se referme quand sa technologie sort de la liste filtrée. */
+  const handleFilterChange = (value: string) => {
+    setFilter(value);
+    if (selectedSkill && !matchesFilter(selectedSkill, value)) {
+      setSelectedSkill(null);
     }
+  };
+
+  /** Le focus revient à la technologie si l'élément actif disparaît avec le détail. */
+  const handleClose = () => {
+    if (detailsRef.current?.contains(document.activeElement)) {
+      selectedButtonRef.current?.focus();
+    }
+    setSelectedSkill(null);
   };
 
   return (
@@ -73,7 +86,7 @@ export function SkillsFilterClient({ skills }: { skills: Skill[] }) {
           ref={inputRef}
           type="search"
           value={filter}
-          onChange={(event) => setFilter(event.target.value)}
+          onChange={(event) => handleFilterChange(event.target.value)}
           placeholder="Rechercher une technologie..."
           aria-label="Rechercher une technologie"
           className="placeholder:text-dim min-w-0 flex-1 bg-transparent text-[13px] outline-none [&::-webkit-search-cancel-button]:hidden"
@@ -82,7 +95,7 @@ export function SkillsFilterClient({ skills }: { skills: Skill[] }) {
           <button
             type="button"
             onClick={() => {
-              setFilter("");
+              handleFilterChange("");
               inputRef.current?.focus();
             }}
             aria-label="Réinitialiser la recherche"
@@ -104,6 +117,7 @@ export function SkillsFilterClient({ skills }: { skills: Skill[] }) {
             return (
               <li key={skill.name}>
                 <button
+                  ref={isSelected ? selectedButtonRef : undefined}
                   type="button"
                   onClick={() => setSelectedSkill(isSelected ? null : skill)}
                   aria-pressed={isSelected}
@@ -125,7 +139,8 @@ export function SkillsFilterClient({ skills }: { skills: Skill[] }) {
       )}
 
       <p className="text-dim text-[11px] tracking-[.1em]">
-        {filteredSkills.length} TECHNOLOGIES
+        {filteredSkills.length}{" "}
+        {filteredSkills.length > 1 ? "TECHNOLOGIES" : "TECHNOLOGIE"}
       </p>
 
       {selectedSkill && (

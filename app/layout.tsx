@@ -10,8 +10,8 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Portfolio",
-    template: `%s - Portfolio`,
+    default: "Ludovic Blondon - Développeur fullstack",
+    template: "%s - Ludovic Blondon",
   },
   description: "Portfolio de Ludovic Blondon",
   // « ./ » est résolu par rapport à la route : chaque page a sa propre URL canonique.
@@ -45,9 +45,11 @@ export default function RootLayout({
       <body
         className={`${ibmPlexMono.variable} ${pressStart2P.variable} antialiased`}
       >
-        <div className="md:flex md:h-dvh md:overflow-hidden">
-          <SiteNav className="border-border hidden w-[300px] flex-none border-r md:flex md:h-dvh" />
-          <div className="flex min-w-0 flex-1 flex-col md:h-dvh md:overflow-y-auto">
+        {/* C'est le document qui défile, pas une zone interne : le clavier et la
+            restauration du scroll au retour arrière en dépendent. */}
+        <div className="md:flex">
+          <SiteNav className="border-border hidden w-[300px] flex-none border-r md:sticky md:top-0 md:flex md:h-dvh" />
+          <div className="flex min-w-0 flex-1 flex-col">
             <MobileNav />
             <main className="flex-1">{children}</main>
           </div>

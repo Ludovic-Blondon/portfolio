@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import { studies } from "@/config/studies";
 import { PageWrapper } from "@/components/page-wrapper";
 import { Entry, EntryLine, EntryLines, EntryList } from "@/components/entry";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Formation",
@@ -30,7 +29,8 @@ export default function StudiesPage() {
               <ul className="flex flex-wrap gap-2">
                 {study.certificates.map((certificate) => (
                   <li key={certificate.path}>
-                    <Link
+                    {/* `<a>` et non `<Link>`, qui préchargerait le PDF comme une page. */}
+                    <a
                       href={certificate.path}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -38,7 +38,7 @@ export default function StudiesPage() {
                       className="border-border text-faint hover:border-primary hover:text-primary block border px-2 py-[5px] text-[10px] tracking-[.08em] transition-colors"
                     >
                       {certificate.name} ↗
-                    </Link>
+                    </a>
                   </li>
                 ))}
               </ul>
