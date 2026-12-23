@@ -1,6 +1,22 @@
 {
-  "generated_at": "2026-08-23T09:27:28.177Z",
+  "generated_at": "2026-12-23T07:59:46.405Z",
   "projects": [
+    {
+      "id": "diag-adresse",
+      "name": "diag-adresse",
+      "description": null,
+      "html_url": "https://github.com/Ludovic-Blondon/diag-adresse",
+      "homepage": "https://www.diagadresse.fr/",
+      "topics": [
+        "nextjs",
+        "react",
+        "tailwindcss",
+        "typescript",
+        "dependabot",
+        "shadcn"
+      ],
+      "updated_at": "2026-12-23T07:59:43Z"
+    },
     {
       "id": "skullking",
       "name": "skullking",
@@ -19,22 +35,24 @@
         "tailwindcss",
         "typescript"
       ],
-      "updated_at": "2026-08-23T09:20:42Z"
+      "updated_at": "2026-11-04T12:34:07Z"
     },
     {
-      "id": "diag-adresse",
-      "name": "diag-adresse",
+      "id": "block-puzzle-blast",
+      "name": "block-puzzle-blast",
       "description": null,
-      "html_url": "https://github.com/Ludovic-Blondon/diag-adresse",
-      "homepage": "https://www.diagadresse.fr/",
+      "html_url": "https://github.com/Ludovic-Blondon/block-puzzle-blast",
+      "homepage": null,
       "topics": [
-        "nextjs",
-        "react",
-        "tailwindcss",
+        "android",
+        "expo",
+        "ios",
+        "mobile",
+        "react-native",
         "typescript",
-        "dependabot"
+        "zustand"
       ],
-      "updated_at": "2026-08-15T17:00:08Z"
+      "updated_at": "2026-10-01T11:10:25Z"
     },
     {
       "id": "portfolio",
@@ -49,7 +67,7 @@
         "tailwindcss",
         "typescript"
       ],
-      "updated_at": "2026-04-18T16:24:58Z"
+      "updated_at": "2026-09-07T17:59:43Z"
     },
     {
       "id": "durations-ts",
@@ -92,23 +110,6 @@
         "zero-dependency"
       ],
       "updated_at": "2026-04-18T15:58:31Z"
-    },
-    {
-      "id": "block-puzzle-blast",
-      "name": "block-puzzle-blast",
-      "description": null,
-      "html_url": "https://github.com/Ludovic-Blondon/block-puzzle-blast",
-      "homepage": null,
-      "topics": [
-        "android",
-        "expo",
-        "ios",
-        "mobile",
-        "react-native",
-        "typescript",
-        "zustand"
-      ],
-      "updated_at": "2026-04-18T15:57:34Z"
     }
   ]
 }

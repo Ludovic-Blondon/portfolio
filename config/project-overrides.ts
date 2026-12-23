@@ -91,7 +91,7 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     description:
       "J'ai bien sûr également réalisé ce portfolio. J'ai utilisé des technologies modernes comme Next.js 16, Shadcn/ui et Tailwind CSS 4. " +
       "J'ai voulu créer un design minimaliste et épuré pour mettre en valeur mes projets et compétences. " +
-      "Le site intègre un système de thèmes (dark/light mode) et une architecture modulaire pour faciliter les futures évolutions.",
+      "Le site adopte un thème sombre unique, inspiré des terminaux rétro, et une architecture modulaire pour faciliter les futures évolutions.",
     tagline:
       "Ce portfolio : interface façon console, Next.js 16 et Tailwind CSS 4.",
     metadata: {
