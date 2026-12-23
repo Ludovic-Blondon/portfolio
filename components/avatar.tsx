@@ -3,13 +3,13 @@ import Image from "next/image";
 /** Portrait en vert phosphore : gris multiplié par `--primary`, puis lignes d'écran. */
 export function Avatar() {
   return (
-    <div className="border-border-strong bg-primary relative size-[92px] flex-none overflow-hidden border md:size-[136px]">
+    <div className="border-border-strong bg-primary relative size-[92px] flex-none overflow-hidden border lg:size-[136px]">
       <Image
         src="/avatar-small.png"
         alt="Portrait illustré de Ludovic Blondon"
         width={320}
         height={320}
-        sizes="(min-width: 768px) 136px, 92px"
+        sizes="(min-width: 1024px) 136px, 92px"
         loading="eager"
         className="size-full mix-blend-multiply contrast-115 grayscale"
       />

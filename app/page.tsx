@@ -31,13 +31,13 @@ export default function Home() {
       />
 
       <section className="flex max-w-[660px] flex-col gap-[22px]">
-        <div className="flex items-center gap-[18px] md:gap-7">
+        <div className="flex items-center gap-[18px] lg:gap-7">
           <Avatar />
-          <div className="flex min-w-0 flex-col gap-2.5 md:gap-[18px]">
+          <div className="flex min-w-0 flex-col gap-2.5 lg:gap-[18px]">
             <p className="text-primary text-[11px] tracking-[.24em]">
               DÉVELOPPEUR FULLSTACK
             </p>
-            <h1 className="font-pixel text-[22px] leading-[1.6] md:text-[30px]">
+            <h1 className="font-pixel text-[22px] leading-[1.6] lg:text-[30px]">
               Ludovic
               <br />
               Blondon
